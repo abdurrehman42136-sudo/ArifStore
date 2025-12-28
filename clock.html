@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Step Counter</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #steps {
+      font-size: 50px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🚶 Step Counter Sensor</h2>
+  <div id="steps">0</div>
+  <p>Phone ko chalne ke dauran haath me pakar kar chalo</p>
+
+  <script>
+    let stepCount = 0;
+    let lastY = 0;
+
+    if (window.DeviceMotionEvent) {
+      window.addEventListener("devicemotion", function (event) {
+        let y = event.accelerationIncludingGravity.y;
+
+        // movement detect logic
+        if (Math.abs(y - lastY) > 6) {
+          stepCount++;
+          document.getElementById("steps").innerText = stepCount;
+        }
+
+        lastY = y;
+      });
+    } else {
+      alert("Sensor supported nahi hai");
+    }
+  </script>
+
+</body>
+</html>
